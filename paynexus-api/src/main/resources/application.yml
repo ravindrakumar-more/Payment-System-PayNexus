@@ -13,7 +13,7 @@ spring:
     virtual:
       enabled: true
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/paynexus}
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:paynexus}}
     username: ${DB_USERNAME:paynexus}
     password: ${DB_PASSWORD:}
   jpa:

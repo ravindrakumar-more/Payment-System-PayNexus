@@ -19,7 +19,10 @@ For local runs, the API also imports a git-ignored `.env` from the module folder
 
 | Key / env | Default | Meaning |
 |---|---|---|
-| `DB_URL` | `jdbc:postgresql://localhost:5432/paynexus` | JDBC URL |
+| `DB_URL` | built from `DB_HOST`, `DB_PORT`, and `DB_NAME` | Optional full JDBC URL override |
+| `DB_HOST` | `localhost` | PostgreSQL server host; use Render's internal database host when deployed there |
+| `DB_PORT` | `5432` | PostgreSQL server port |
+| `DB_NAME` | `paynexus` | PostgreSQL database name |
 | `DB_USERNAME` | `paynexus` | DB user |
 | `PAYNEXUS_UI_BASE_URL` | `http://localhost:3000` | Used to build email links and `checkoutUrl` |
 | `PAYNEXUS_CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated browser origins |

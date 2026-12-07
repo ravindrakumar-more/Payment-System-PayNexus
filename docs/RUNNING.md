@@ -29,12 +29,28 @@ To run the UI image on dummy data, set `UI_DUMMY_DATA=true` in `.env` and run `d
 
 ## 3. From source
 ```bash
-docker compose up -d postgres mailpit
-(cd paynexus-api && ./mvnw spring-boot:run)                 # imports ../.env
+[ -f .env ] || ./scripts/generate-env.sh --random
+./scripts/run-api.sh                                      # checks PostgreSQL, then runs the API
 (cd paynexus_ui && cp .env.example .env.local && npm install && npm run dev:live)   # or dev:dummy
 ```
+The local PostgreSQL server must already be running, with the `paynexus` database and configured user
+available. Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, and `DB_PASSWORD` in the ignored root
+`.env` to match your local server. If `generate-env.sh` created a random `DB_PASSWORD`, replace it with
+the password for your existing local database user. If you prefer a disposable local database, Compose
+can start PostgreSQL instead: `docker compose up -d --wait postgres`.
 
-## 4. Switching the UI between dummy and live data
+## 4. Render deployment
+Create a Render PostgreSQL instance and a Docker Web Service for the API. Set the service's root
+directory to `paynexus-api` (Dockerfile: `Dockerfile`), and health check path to
+`/actuator/health/readiness`. Set `SPRING_PROFILES_ACTIVE=prod`.
+
+Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, and `DB_PASSWORD` from the PostgreSQL
+instance's **internal** connection details; the API builds its JDBC URL from these values. Do not use
+`localhost` for a Render database. Add the required application secrets from `.env.example` as Render
+environment variables, along with any SMTP settings you need; do not upload or commit a local `.env`
+file. No Docker Compose services are needed on Render.
+
+## 5. Switching the UI between dummy and live data
 
 | Mode | How | Backend needed |
 |---|---|---|
@@ -43,7 +59,7 @@ docker compose up -d postgres mailpit
 
 The header shows **DUMMY DATA MODE** or **LIVE API**.
 
-## 5. Tests
+## 6. Tests
 ```bash
 cd paynexus-api && ./mvnw test        # Docker required (Testcontainers PostgreSQL)
 cd paynexus_ui && npx tsc --noEmit && npx next build
@@ -61,7 +77,7 @@ cd paynexus_ui && npx tsc --noEmit && npx next build
   - admin invite onboarding and the deactivation guards
   - merchant onboarding, key generation and key rotation
 
-## 6. Manual end-to-end walkthrough (live)
+## 7. Manual end-to-end walkthrough (live)
 1. Register a new user → open Mailpit → click the verification link.
 2. Dashboard → **Request payment method** (UPI works unverified; cards need a verified email).
 3. Sign in as admin → approve the request → the user's wallet shows ₹50,000 and Mailpit has the emails.
