@@ -1,0 +1,43 @@
+<!-- 02 · Request received (sent when user submits a card / UPI request) -->
+<!-- Variables: {{USER_NAME}}, {{REQUEST_TYPE}}, {{METHOD_SUMMARY}}, {{DAILY_LIMIT}}, {{REQUEST_ID}} -->
+
+<tr>
+  <td style="padding:8px 0 20px;">
+    <h1 style="margin:0; font-size:24px; color:#0f172a;">Request received</h1>
+    <p style="margin:12px 0 0; font-size:15px; color:#475569; line-height:150%;">
+      Hi <strong>{{USER_NAME}}</strong>,
+    </p>
+    <p style="margin:12px 0 0; font-size:15px; color:#475569; line-height:150%;">
+      We&rsquo;ve received your request for a <strong>{{REQUEST_TYPE}}</strong>. Our team reviews
+      requests quickly &mdash; you&rsquo;ll get an email as soon as a decision is made.
+    </p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0 24px;">
+    <table role="presentation" width="100%" style="border:1px solid #e2e8f0; border-radius:10px; border-collapse:separate; border-spacing:0;">
+      <tr>
+        <td style="padding:14px 20px; border-bottom:1px solid #e2e8f0; font-size:14px; color:#64748b;">Payment method</td>
+        <td style="padding:14px 20px; border-bottom:1px solid #e2e8f0; font-size:14px; font-weight:bold; color:#0f172a;" align="right">{{REQUEST_TYPE}}</td>
+      </tr>
+      <tr>
+        <td style="padding:14px 20px; border-bottom:1px solid #e2e8f0; font-size:14px; color:#64748b;">Details</td>
+        <td style="padding:14px 20px; border-bottom:1px solid #e2e8f0; font-size:14px; font-weight:bold; color:#0f172a;" align="right">{{METHOD_SUMMARY}}</td>
+      </tr>
+      <tr>
+        <td style="padding:14px 20px; font-size:14px; color:#64748b;">Requested daily limit</td>
+        <td style="padding:14px 20px; font-size:14px; font-weight:bold; color:#0f172a;" align="right">{{DAILY_LIMIT}}</td>
+      </tr>
+    </table>
+    <p style="margin:12px 0 0; font-size:12px; color:#94a3b8;">Request reference: {{REQUEST_ID}}</p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0;" align="center">
+    <a href="{{DASHBOARD_URL}}"
+       style="display:inline-block; background-color:#1d4ed8; color:#ffffff; font-size:15px; font-weight:bold;
+              padding:14px 36px; border-radius:10px; text-decoration:none;">
+      View request status
+    </a>
+  </td>
+</tr>

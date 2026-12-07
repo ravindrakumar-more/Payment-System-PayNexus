@@ -1,0 +1,48 @@
+<!-- 03 · Request approved (instrument is now payable) -->
+<!-- Variables: {{USER_NAME}}, {{REQUEST_TYPE}}, {{METHOD_SUMMARY}}, {{DAILY_LIMIT}}, {{DASHBOARD_URL}}, {{ADMIN_NOTE}} -->
+
+<tr>
+  <td style="padding:8px 0 20px;" align="center">
+    <div style="width:64px; height:64px; margin:0 auto; background-color:#dcfce7; border-radius:50%; line-height:74px; font-size:30px; color:#16a34a;">
+      &#10003;
+    </div>
+    <h1 style="margin:16px 0 0; font-size:24px; color:#0f172a;">Your {{REQUEST_TYPE}} is approved!</h1>
+  </td>
+</tr>
+<tr>
+  <td style="padding:0 0 20px;">
+    <p style="margin:0; font-size:15px; color:#475569; line-height:150%;">
+      Hi <strong>{{USER_NAME}}</strong>,
+    </p>
+    <p style="margin:12px 0 0; font-size:15px; color:#475569; line-height:150%;">
+      Great news &mdash; your <strong>{{REQUEST_TYPE}}</strong> request has been approved and is now
+      active. You can use it to pay any merchant integrated with the PayNexus Payment API.
+    </p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0 24px;">
+    <div style="background-color:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:16px 20px;">
+      <table role="presentation" width="100%">
+        <tr>
+          <td style="font-size:14px; color:#166534; padding:2px 0;">Payment method</td>
+          <td style="font-size:14px; font-weight:bold; color:#166534; padding:2px 0;" align="right">{{METHOD_SUMMARY}}</td>
+        </tr>
+        <tr>
+          <td style="font-size:14px; color:#166534; padding:2px 0;">Daily limit</td>
+          <td style="font-size:14px; font-weight:bold; color:#166534; padding:2px 0;" align="right">{{DAILY_LIMIT}}</td>
+        </tr>
+      </table>
+    </div>
+    {{ADMIN_NOTE}}
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0;" align="center">
+    <a href="{{DASHBOARD_URL}}"
+       style="display:inline-block; background-color:#f97316; color:#ffffff; font-size:15px; font-weight:bold;
+              padding:14px 36px; border-radius:10px; text-decoration:none;">
+      Start paying
+    </a>
+  </td>
+</tr>

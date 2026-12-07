@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 27% 98%;
+    --foreground: 221 39% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 221 39% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 39% 11%;
+    /* Primary: Deep Blue */
+    --primary: 221 83% 38%;
+    --primary-foreground: 0 0% 100%;
+    /* Secondary: Light blue tint */
+    --secondary: 217 60% 95%;
+    --secondary-foreground: 221 83% 30%;
+    --muted: 217 40% 94%;
+    --muted-foreground: 221 16% 46%;
+    /* Accent: Orange */
+    --accent: 25 95% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 71% 38%;
+    --success-foreground: 0 0% 100%;
+    --border: 217 30% 89%;
+    --input: 217 30% 89%;
+    --ring: 221 83% 38%;
+    --chart-1: 221 83% 38%;
+    --chart-2: 25 95% 50%;
+    --chart-3: 199 89% 48%;
+    --chart-4: 142 71% 38%;
+    --chart-5: 45 93% 47%;
+    --radius: 0.65rem;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 217 33% 96%;
+    --card: 222 42% 11%;
+    --card-foreground: 217 33% 96%;
+    --popover: 222 42% 11%;
+    --popover-foreground: 217 33% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 7%;
+    --secondary: 220 35% 17%;
+    --secondary-foreground: 217 33% 96%;
+    --muted: 220 35% 17%;
+    --muted-foreground: 217 15% 65%;
+    --accent: 25 95% 55%;
+    --accent-foreground: 222 47% 7%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .bg-grid-blue {
+    background-image:
+      linear-gradient(to right, hsl(221 60% 90% / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(221 60% 90% / 0.6) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .dark .bg-grid-blue {
+    background-image:
+      linear-gradient(to right, hsl(220 40% 20% / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(220 40% 20% / 0.5) 1px, transparent 1px);
+  }
+}

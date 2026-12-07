@@ -1,0 +1,42 @@
+<!-- 04 · Request rejected -->
+<!-- Variables: {{USER_NAME}}, {{REQUEST_TYPE}}, {{METHOD_SUMMARY}}, {{REJECTION_REASON}}, {{DASHBOARD_URL}} -->
+
+<tr>
+  <td style="padding:8px 0 20px;" align="center">
+    <div style="width:64px; height:64px; margin:0 auto; background-color:#fee2e2; border-radius:50%; line-height:74px; font-size:28px; color:#dc2626;">
+      &#10007;
+    </div>
+    <h1 style="margin:16px 0 0; font-size:24px; color:#0f172a;">Request not approved</h1>
+  </td>
+</tr>
+<tr>
+  <td style="padding:0 0 20px;">
+    <p style="margin:0; font-size:15px; color:#475569; line-height:150%;">
+      Hi <strong>{{USER_NAME}}</strong>,
+    </p>
+    <p style="margin:12px 0 0; font-size:15px; color:#475569; line-height:150%;">
+      Unfortunately, your request for a <strong>{{REQUEST_TYPE}}</strong> ({{METHOD_SUMMARY}})
+      could not be approved at this time.
+    </p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0 24px;">
+    <div style="background-color:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:16px 20px;">
+      <p style="margin:0; font-size:13px; font-weight:bold; color:#991b1b; text-transform:uppercase; letter-spacing:0.5px;">Reason</p>
+      <p style="margin:6px 0 0; font-size:14px; color:#991b1b; line-height:150%;">{{REJECTION_REASON}}</p>
+    </div>
+    <p style="margin:16px 0 0; font-size:14px; color:#475569; line-height:150%;">
+      You can correct the issue and submit a new request any time from your dashboard.
+    </p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0;" align="center">
+    <a href="{{DASHBOARD_URL}}"
+       style="display:inline-block; background-color:#1d4ed8; color:#ffffff; font-size:15px; font-weight:bold;
+              padding:14px 36px; border-radius:10px; text-decoration:none;">
+      Go to dashboard
+    </a>
+  </td>
+</tr>

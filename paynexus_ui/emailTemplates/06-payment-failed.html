@@ -1,0 +1,43 @@
+<!-- 06 · Payment failed -->
+<!-- Variables: {{USER_NAME}}, {{AMOUNT}}, {{MERCHANT_NAME}}, {{ORDER_ID}}, {{PAYMENT_ID}}, {{METHOD_LABEL}}, {{FAILURE_REASON}}, {{RETRY_URL}} -->
+
+<tr>
+  <td style="padding:8px 0 20px;" align="center">
+    <div style="width:64px; height:64px; margin:0 auto; background-color:#fee2e2; border-radius:50%; line-height:74px; font-size:28px; color:#dc2626;">
+      &#10007;
+    </div>
+    <h1 style="margin:16px 0 0; font-size:24px; color:#0f172a;">Payment failed</h1>
+    <p style="margin:8px 0 0; font-size:20px; font-weight:bold; color:#dc2626;">{{AMOUNT}}</p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:0 0 20px;">
+    <p style="margin:0; font-size:15px; color:#475569; line-height:150%;">
+      Hi <strong>{{USER_NAME}}</strong>, your payment of <strong>{{AMOUNT}}</strong> to
+      <strong>{{MERCHANT_NAME}}</strong> (order {{ORDER_ID}}) could not be completed.
+    </p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0 24px;">
+    <div style="background-color:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:16px 20px;">
+      <p style="margin:0; font-size:13px; font-weight:bold; color:#991b1b; text-transform:uppercase; letter-spacing:0.5px;">Reason</p>
+      <p style="margin:6px 0 0; font-size:14px; color:#991b1b; line-height:150%;">{{FAILURE_REASON}}</p>
+      <p style="margin:12px 0 0; font-size:13px; color:#b45309;">
+        Payment ID: <span style="font-family:Courier New, monospace;">{{PAYMENT_ID}}</span> &middot; Method: {{METHOD_LABEL}}
+      </p>
+    </div>
+    <p style="margin:16px 0 0; font-size:14px; color:#475569; line-height:150%;">
+      No amount was deducted. You can retry the payment with the same or a different payment method.
+    </p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0;" align="center">
+    <a href="{{RETRY_URL}}"
+       style="display:inline-block; background-color:#f97316; color:#ffffff; font-size:15px; font-weight:bold;
+              padding:14px 36px; border-radius:10px; text-decoration:none;">
+      Retry payment
+    </a>
+  </td>
+</tr>
