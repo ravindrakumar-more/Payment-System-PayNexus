@@ -7,10 +7,13 @@
 ## 1. Secrets
 ```bash
 ./scripts/generate-env.sh            # demo/admin password "demo@12345"; add --random for random passwords
+cp -n db.properties.example db.properties
 git config core.hooksPath .githooks  # pre-commit secret scan
 ```
 `.env` is git-ignored (mode 600). Never commit it. Regenerating with `--force` rotates every secret,
 including `PAYNEXUS_ENCRYPTION_KEY`, so reset the DB afterwards (`docker compose down -v`).
+For source runs, fill in `db.properties` with your local PostgreSQL host, port, database name, username,
+and password. It is also git-ignored; the example values assume `localhost:5432`.
 
 ## 2. Everything in Docker
 ```bash
@@ -18,14 +21,15 @@ docker compose up --build -d
 docker compose ps
 docker compose logs -f api
 ```
-UI http://localhost:3000 · Swagger http://localhost:8080/swagger-ui.html · Mailpit http://localhost:8025
+UI http://localhost:8080 · Swagger http://localhost:8080/swagger-ui.html · Mailpit http://localhost:8025
 
-Both images are **multistage**:
-- `paynexus-api/Dockerfile`: JDK 25 + Maven wrapper build → Spring Boot layered extraction → JRE 25 runtime,
-  non-root, healthcheck on `/actuator/health/readiness`.
-- `paynexus_ui/Dockerfile`: `npm ci` → `next build` (standalone output) → minimal Node 20 runtime, non-root.
+The repository-root `Dockerfile` builds the Next.js UI as static files, copies them into the Spring Boot
+static resources, then packages both into one non-root JRE runtime image. The API and UI are served from
+the same origin on port 8080. To also run the separate Next.js server on port 3000, opt in with
+`docker compose --profile separate-ui up --build -d`; its image uses `paynexus_ui/Dockerfile`.
 
-To run the UI image on dummy data, set `UI_DUMMY_DATA=true` in `.env` and run `docker compose build ui`.
+For the integrated image, the UI is built in live mode and calls same-origin `/api/v1` and `/gateway/v1`.
+To run the optional separate UI image on dummy data, set `UI_DUMMY_DATA=true` in `.env`.
 
 ## 3. From source
 ```bash
@@ -40,15 +44,15 @@ the password for your existing local database user. If you prefer a disposable l
 can start PostgreSQL instead: `docker compose up -d --wait postgres`.
 
 ## 4. Render deployment
-Create a Render PostgreSQL instance and a Docker Web Service for the API. Set the service's root
-directory to `paynexus-api` (Dockerfile: `Dockerfile`), and health check path to
-`/actuator/health/readiness`. Set `SPRING_PROFILES_ACTIVE=prod`.
+Create a Render PostgreSQL instance and a Docker Web Service for PayNexus. Use the repository root as the
+build context and the repository-root `Dockerfile`; it builds and serves both the static UI and API.
+Set the health check path to `/actuator/health/readiness` and `SPRING_PROFILES_ACTIVE=prod`.
 
 Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, and `DB_PASSWORD` from the PostgreSQL
 instance's **internal** connection details; the API builds its JDBC URL from these values. Do not use
 `localhost` for a Render database. Add the required application secrets from `.env.example` as Render
-environment variables, along with any SMTP settings you need; do not upload or commit a local `.env`
-file. No Docker Compose services are needed on Render.
+environment variables, along with `PAYNEXUS_UI_BASE_URL` set to the public site URL and any SMTP settings
+you need; do not upload or commit a local `.env` file. No Docker Compose services are needed on Render.
 
 ## 5. Switching the UI between dummy and live data
 

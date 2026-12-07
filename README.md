@@ -21,12 +21,24 @@ PayNexus lets **users** register, request a **credit card, debit card or UPI han
 
 ```bash
 ./scripts/generate-env.sh          # creates the git-ignored .env with random secrets
+cp -n db.properties.example db.properties
+# Edit db.properties with your local PostgreSQL connection details.
 docker compose up --build -d
 ```
 
+The PostgreSQL settings are `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, and `DB_PASSWORD`.
+The sample uses `localhost:5432` and database/user `paynexus`; update these values to match your local
+PostgreSQL installation. `db.properties` is git-ignored and loaded automatically by the API when running
+from source. Compose uses the DB credentials in `.env` when it creates its PostgreSQL container.
+
+For Render, create a PostgreSQL database and set those same five variables in the Web Service's
+Environment settings using the database's **internal** connection details. Do not use `localhost` or
+commit/upload `db.properties`. The optional `DB_URL` setting can override the generated JDBC URL and must
+use this format: `jdbc:postgresql://<DB_HOST>:<DB_PORT>/<DB_NAME>`.
+
 | What | URL |
 |---|---|
-| UI | http://localhost:3000 |
+| UI | http://localhost:8080 |
 | API docs (Swagger) | http://localhost:8080/swagger-ui.html |
 | Emails (Mailpit) | http://localhost:8025 |
 

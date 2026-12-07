@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+db.properties
+**/db.properties
+**/node_modules
+**/.next
+**/out
+**/target
+**/.idea
+**/.vscode
+**/*.iml
+paynexus_ui/.netlify
+paynexus_ui/npm-debug.log*

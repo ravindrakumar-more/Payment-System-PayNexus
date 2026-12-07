@@ -2,8 +2,10 @@
 
 The API reads `paynexus-api/src/main/resources/application.yml`. Any key can be overridden by an environment
 variable (Spring relaxed binding, e.g. `paynexus.wallet.initial-credit` → `PAYNEXUS_WALLET_INITIAL_CREDIT`).
-For local runs, the API also imports a git-ignored `.env` from the module folder or the repo root.
-`./scripts/generate-env.sh` creates it from `.env.example`.
+For local runs, the API imports git-ignored `.env` and `db.properties` files from the module folder or
+the repo root. Set your PostgreSQL connection values in `db.properties`; if it does not exist, create it
+from `db.properties.example`. The actual `db.properties` is git-ignored.
+`./scripts/generate-env.sh` creates the `.env` for application secrets and Compose.
 
 ## Secrets (required, no defaults)
 
@@ -24,7 +26,8 @@ For local runs, the API also imports a git-ignored `.env` from the module folder
 | `DB_PORT` | `5432` | PostgreSQL server port |
 | `DB_NAME` | `paynexus` | PostgreSQL database name |
 | `DB_USERNAME` | `paynexus` | DB user |
-| `PAYNEXUS_UI_BASE_URL` | `http://localhost:3000` | Used to build email links and `checkoutUrl` |
+| `db.properties` | — | Optional local properties file; copy from root `db.properties.example`. Do not commit the populated file |
+| `PAYNEXUS_UI_BASE_URL` | `http://localhost:3000` | Used to build email links and `checkoutUrl`; use `http://localhost:8080` for the integrated Compose app and the public site URL in production |
 | `PAYNEXUS_CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated browser origins |
 | `paynexus.security.jwt-ttl` | `12h` | Access token lifetime |
 | `PAYNEXUS_BOOTSTRAP_ADMIN_EMAIL` | `admin@paynexus.com` | Default admin email |

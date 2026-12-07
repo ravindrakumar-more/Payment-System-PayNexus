@@ -20,6 +20,10 @@ local_setting() {
     value="$(awk -F= -v key="$name" '$1 == key { sub(/^[^=]*=/, ""); print; exit }' "$ROOT/.env")"
   fi
 
+  if [[ -z "$value" && -f "$ROOT/db.properties" ]]; then
+    value="$(awk -F= -v key="$name" '$1 == key { sub(/^[^=]*=/, ""); print; exit }' "$ROOT/db.properties")"
+  fi
+
   printf '%s' "${value:-$fallback}"
 }
 

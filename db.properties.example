@@ -1,0 +1,7 @@
+# Copy this file to db.properties and set values for your PostgreSQL server.
+# The real db.properties file is git-ignored. Do not commit credentials.
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=paynexus
+DB_USERNAME=paynexus
+DB_PASSWORD=

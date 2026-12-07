@@ -6,9 +6,9 @@ spring:
   application:
     name: paynexus-api
   config:
-    # Local development: secrets are read from a git-ignored .env file (repo root or this module).
-    # Generate one with scripts/generate-env.sh. In containers they come from real env variables.
-    import: "optional:file:.env[.properties],optional:file:../.env[.properties]"
+    # Local development settings may come from ignored .env or db.properties files.
+    # Containers and hosted deployments should inject environment variables directly.
+    import: "optional:file:.env[.properties],optional:file:../.env[.properties],optional:file:db.properties[.properties],optional:file:../db.properties[.properties]"
   threads:
     virtual:
       enabled: true

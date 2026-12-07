@@ -55,6 +55,12 @@ class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info", "/v3/api-docs/**",
                                 "/swagger-ui/**", "/swagger-ui.html", "/error").permitAll()
+                        .requestMatchers("/", "/login", "/register", "/verify-email", "/dashboard", "/admin",
+                                "/admin/accept-invite", "/checkout", "/checkout/result", "/pay",
+                                "/index.html", "/login.html", "/register.html", "/verify-email.html",
+                                "/dashboard.html", "/admin.html", "/admin/accept-invite.html",
+                                "/checkout.html", "/checkout/result.html", "/pay.html", "/_next/**")
+                                .permitAll()
                         .requestMatchers("/api/v1/auth/register", "/api/v1/auth/login",
                                 "/api/v1/auth/verify-email", "/api/v1/auth/resend-verification").permitAll()
                         .requestMatchers("/api/v1/admin-invites/**").permitAll()
