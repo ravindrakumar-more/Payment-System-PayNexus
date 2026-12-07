@@ -1,0 +1,100 @@
+# PayNexus platform configuration. Every value can be overridden with an environment variable using
+# Spring's relaxed binding, e.g. paynexus.wallet.initial-credit -> PAYNEXUS_WALLET_INITIAL_CREDIT.
+# See docs/CONFIGURATION.md for the full reference.
+
+spring:
+  application:
+    name: paynexus-api
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/paynexus}
+    username: ${DB_USERNAME:paynexus}
+    password: ${DB_PASSWORD:paynexus}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: false        # the event_publication table is created by Flyway (V6)
+      republish-outstanding-events-on-restart: true
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,modulith
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+
+paynexus:
+  ui-base-url: ${PAYNEXUS_UI_BASE_URL:http://localhost:3000}
+  security:
+    jwt-ttl: 12h
+    cors-allowed-origins: ${PAYNEXUS_CORS_ALLOWED_ORIGINS:http://localhost:3000}
+    # jwt-secret / encryption-key have dev-only defaults; set PAYNEXUS_SECURITY_JWT_SECRET and
+    # PAYNEXUS_SECURITY_ENCRYPTION_KEY everywhere else (the prod profile refuses to start without them).
+  seed:
+    demo-data: ${PAYNEXUS_SEED_DEMO_DATA:true}
+  bootstrap:
+    admin:
+      enabled: true
+      email: ${PAYNEXUS_BOOTSTRAP_ADMIN_EMAIL:admin@paynexus.com}
+      password: ${PAYNEXUS_BOOTSTRAP_ADMIN_PASSWORD:demo@12345}
+      full-name: Platform Admin
+  identity:
+    verification-ttl: 24h
+  adminmgmt:
+    invite-ttl: 72h
+  onboarding:
+    auto-approve-enabled: false     # auto-approve card/UPI requests when no admin acts in time
+    auto-approve-after: 1h
+  wallet:
+    initial-credit: 50000           # credited on the user's first approved payment method
+    fund-request:
+      min-amount: 100
+      max-amount: 100000
+      auto-approve-enabled: true
+      auto-approve-after: 1h        # auto-approve pending fund requests after this delay
+      check-interval: 60s
+  gateway:
+    session-ttl: 30m
+    decline-amount-suffix: "01"     # simulated issuer decline (e.g. ₹1001); "" disables
+    daily-limit-zone: Asia/Kolkata
+    webhooks:
+      max-attempts: 6
+      timeout: 5s
+      initial-backoff: 1m
+      poll-interval: 15s
+  mail:
+    enabled: ${PAYNEXUS_MAIL_ENABLED:true}
+    from: "PayNexus <no-reply@paynexus.local>"
+  demo-store:
+    merchant-id: mrc_shopkart
+
+logging:
+  level:
+    com.paynexus: INFO

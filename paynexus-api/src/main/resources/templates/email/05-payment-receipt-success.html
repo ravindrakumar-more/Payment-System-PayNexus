@@ -1,0 +1,57 @@
+<!-- 05 · Payment successful receipt -->
+<!-- Variables: {{USER_NAME}}, {{AMOUNT}}, {{MERCHANT_NAME}}, {{ORDER_ID}}, {{PAYMENT_ID}}, {{METHOD_LABEL}}, {{DATETIME}}, {{RECEIPT_URL}} -->
+
+<tr>
+  <td style="padding:8px 0 20px;" align="center">
+    <div style="width:64px; height:64px; margin:0 auto; background-color:#dcfce7; border-radius:50%; line-height:74px; font-size:30px; color:#16a34a;">
+      &#10003;
+    </div>
+    <h1 style="margin:16px 0 0; font-size:24px; color:#0f172a;">Payment successful</h1>
+    <p style="margin:8px 0 0; font-size:32px; font-weight:bold; color:#16a34a;">{{AMOUNT}}</p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:0 0 20px;">
+    <p style="margin:0; font-size:15px; color:#475569; line-height:150%;">
+      Hi <strong>{{USER_NAME}}</strong>, your payment to <strong>{{MERCHANT_NAME}}</strong> was completed successfully.
+    </p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0 24px;">
+    <table role="presentation" width="100%" style="border:1px solid #e2e8f0; border-radius:10px; border-collapse:separate; border-spacing:0;">
+      <tr>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; color:#64748b;">Payment ID</td>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; font-family:Courier New, monospace; font-weight:bold; color:#0f172a;" align="right">{{PAYMENT_ID}}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; color:#64748b;">Order</td>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; font-weight:bold; color:#0f172a;" align="right">{{ORDER_ID}}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; color:#64748b;">Paid with</td>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; font-weight:bold; color:#0f172a;" align="right">{{METHOD_LABEL}}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 20px; font-size:13px; color:#64748b;">Date &amp; time</td>
+        <td style="padding:12px 20px; font-size:13px; font-weight:bold; color:#0f172a;" align="right">{{DATETIME}}</td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0;" align="center">
+    <a href="{{RECEIPT_URL}}"
+       style="display:inline-block; background-color:#1d4ed8; color:#ffffff; font-size:15px; font-weight:bold;
+              padding:14px 36px; border-radius:10px; text-decoration:none;">
+      View receipt
+    </a>
+  </td>
+</tr>
+<tr>
+  <td style="padding:20px 0 8px;">
+    <p style="margin:0; font-size:13px; color:#94a3b8; line-height:150%;">
+      This is a demo receipt &mdash; no real money was transferred.
+    </p>
+  </td>
+</tr>

@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { DUMMY_MODE } from '@/lib/api';
+import { DEMO_ADMIN_EMAIL, DEMO_PASSWORD, DEMO_USER_EMAIL, DUMMY_MODE } from '@/lib/config';
 import { ShieldCheck, Sparkles, ArrowRight, Lock } from 'lucide-react';
 
 export function BrandMark({ className }: { className?: string }) {
@@ -28,8 +28,9 @@ export function DummyModeBanner() {
       <p>
         <span className="font-semibold">Dummy data mode is ON.</span> All data lives in this
         browser only — no backend needed. Use{' '}
-        <span className="font-semibold">aarav@demo.com</span> (user) or{' '}
-        <span className="font-semibold">admin@demo.com</span> (admin) to sign in.
+        <span className="font-semibold">{DEMO_USER_EMAIL}</span> (user) or{' '}
+        <span className="font-semibold">{DEMO_ADMIN_EMAIL}</span> (admin), password{' '}
+        <span className="font-semibold">{DEMO_PASSWORD}</span>.
       </p>
     </div>
   );

@@ -1,0 +1,43 @@
+<!-- 01 · Email verification (sent at registration) -->
+<!-- Wraps in _layout.html. Variables: {{USER_NAME}}, {{VERIFICATION_URL}}, {{TOKEN}}, {{EXPIRES_IN}} -->
+
+<tr>
+  <td style="padding:8px 0 20px;">
+    <h1 style="margin:0; font-size:24px; color:#0f172a;">Verify your email address</h1>
+    <p style="margin:12px 0 0; font-size:15px; color:#475569; line-height:150%;">
+      Hi <strong>{{USER_NAME}}</strong>,
+    </p>
+    <p style="margin:12px 0 0; font-size:15px; color:#475569; line-height:150%;">
+      Welcome to PayNexus! Please confirm your email address to activate your account.
+      Email verification is required before you can request a <strong>credit card</strong> or <strong>debit card</strong>.
+    </p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0 24px;" align="center">
+    <a href="{{VERIFICATION_URL}}"
+       style="display:inline-block; background-color:#f97316; color:#ffffff; font-size:15px; font-weight:bold;
+              padding:14px 36px; border-radius:10px; text-decoration:none;">
+      Verify my email
+    </a>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0;">
+    <div style="background-color:#f1f4f9; border:1px solid #e2e8f0; border-radius:10px; padding:16px 20px;">
+      <p style="margin:0; font-size:13px; color:#475569;">
+        Or paste this verification token into the app:
+      </p>
+      <p style="margin:8px 0 0; font-family:Courier New, monospace; font-size:14px; font-weight:bold; color:#1d4ed8; word-break:break-all;">
+        {{TOKEN}}
+      </p>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td style="padding:16px 0 8px;">
+    <p style="margin:0; font-size:13px; color:#94a3b8; line-height:150%;">
+      This link expires in {{EXPIRES_IN}}. If you didn&rsquo;t create a PayNexus account, you can safely ignore this email.
+    </p>
+  </td>
+</tr>

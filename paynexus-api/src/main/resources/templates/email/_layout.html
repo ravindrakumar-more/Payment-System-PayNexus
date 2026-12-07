@@ -1,0 +1,56 @@
+<!--
+  PayNexus shared email layout.
+  Every template in this folder wraps its content with this shell so all
+  transactional emails share the same blue (#1e50c8 / #1d4ed8) and orange
+  (#f97316) branding. The Spring Boot backend renders these with a simple
+  string-replacement of {{placeholders}} (or via Thymeleaf if preferred).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{SUBJECT}}</title>
+  </head>
+  <body style="margin:0; padding:0; background-color:#f1f4f9; font-family:'Segoe UI', Arial, Helvetica, sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f1f4f9; padding:32px 16px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%;">
+            <!-- Logo bar -->
+            <tr>
+              <td style="background-color:#1d4ed8; border-radius:12px 12px 0 0; padding:24px 32px;">
+                <table role="presentation" width="100%">
+                  <tr>
+                    <td style="color:#ffffff; font-size:20px; font-weight:bold; letter-spacing:-0.5px;">
+                      <span style="color:#fb923c;">&#9679;</span>&nbsp; PayNexus
+                      <span style="display:block; color:#c7d5f5; font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase;">Payments Platform</span>
+                    </td>
+                    <td align="right" style="color:#c7d5f5; font-size:12px;">{{HEADER_TAGLINE}}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <!-- Body -->
+            <tr>
+              <td style="background-color:#ffffff; padding:36px 32px; border-left:1px solid #e2e8f0; border-right:1px solid #e2e8f0;">
+                {{BODY}}
+              </td>
+            </tr>
+            <!-- Footer -->
+            <tr>
+              <td style="background-color:#0f2a6b; border-radius:0 0 12px 12px; padding:24px 32px; text-align:center;">
+                <p style="margin:0; color:#9db4e8; font-size:12px; line-height:150%;">
+                  PayNexus &middot; Demo payments platform for learning &amp; testing<br />
+                  You received this email because of activity on your PayNexus account.
+                </p>
+                <p style="margin:12px 0 0; color:#6f8cd0; font-size:11px;">
+                  &copy; {{YEAR}} PayNexus. All rights reserved.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

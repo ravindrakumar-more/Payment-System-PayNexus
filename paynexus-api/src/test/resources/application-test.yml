@@ -1,0 +1,10 @@
+paynexus:
+  mail:
+    enabled: false
+  wallet:
+    fund-request:
+      auto-approve-after: 3s
+      check-interval: 1s
+logging:
+  level:
+    com.paynexus: INFO

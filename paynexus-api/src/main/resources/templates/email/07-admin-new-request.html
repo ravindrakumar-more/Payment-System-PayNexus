@@ -1,0 +1,43 @@
+<!-- 07 · Admin notification: new request awaiting review (sent to admin@…) -->
+<!-- Variables: {{USER_NAME}}, {{USER_EMAIL}}, {{REQUEST_TYPE}}, {{METHOD_SUMMARY}}, {{DAILY_LIMIT}}, {{REQUEST_ID}}, {{ADMIN_CONSOLE_URL}} -->
+
+<tr>
+  <td style="padding:8px 0 20px;">
+    <h1 style="margin:0; font-size:24px; color:#0f172a;">New payment method request</h1>
+    <p style="margin:12px 0 0; font-size:15px; color:#475569; line-height:150%;">
+      A user has requested a new payment method and it is waiting for your review in the admin console.
+    </p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0 24px;">
+    <table role="presentation" width="100%" style="border:1px solid #e2e8f0; border-radius:10px; border-collapse:separate; border-spacing:0;">
+      <tr>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; color:#64748b;">User</td>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; font-weight:bold; color:#0f172a;" align="right">{{USER_NAME}} ({{USER_EMAIL}})</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; color:#64748b;">Method</td>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; font-weight:bold; color:#0f172a;" align="right">{{REQUEST_TYPE}}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; color:#64748b;">Details</td>
+        <td style="padding:12px 20px; border-bottom:1px solid #e2e8f0; font-size:13px; font-weight:bold; color:#0f172a;" align="right">{{METHOD_SUMMARY}}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 20px; font-size:13px; color:#64748b;">Requested daily limit</td>
+        <td style="padding:12px 20px; font-size:13px; font-weight:bold; color:#0f172a;" align="right">{{DAILY_LIMIT}}</td>
+      </tr>
+    </table>
+    <p style="margin:12px 0 0; font-size:12px; color:#94a3b8;">Request reference: {{REQUEST_ID}}</p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:8px 0;" align="center">
+    <a href="{{ADMIN_CONSOLE_URL}}"
+       style="display:inline-block; background-color:#1d4ed8; color:#ffffff; font-size:15px; font-weight:bold;
+              padding:14px 36px; border-radius:10px; text-decoration:none;">
+      Open admin console
+    </a>
+  </td>
+</tr>

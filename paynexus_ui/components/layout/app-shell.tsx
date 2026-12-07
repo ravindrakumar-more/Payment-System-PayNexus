@@ -13,10 +13,29 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { DUMMY_MODE } from '@/lib/api';
+import { resetDummyData } from '@/lib/dummyApi';
 import type { User } from '@/lib/types';
 import { useSession } from '@/hooks/use-session';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { LogOut, ShieldCheck, UserRound } from 'lucide-react';
+import { LogOut, RotateCcw, ShieldCheck, ShoppingBag, UserRound } from 'lucide-react';
+
+export function ModeBadge({ className = '' }: { className?: string }) {
+  return DUMMY_MODE ? (
+    <span
+      className={`rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[11px] font-semibold text-accent ${className}`}
+      title="All data is simulated in this browser (NEXT_PUBLIC_DUMMY_DATA=true)"
+    >
+      DUMMY DATA MODE
+    </span>
+  ) : (
+    <span
+      className={`rounded-full border border-success/40 bg-success/10 px-3 py-1 text-[11px] font-semibold text-success ${className}`}
+      title="Calls go to the PayNexus backend (NEXT_PUBLIC_DUMMY_DATA=false)"
+    >
+      LIVE API
+    </span>
+  );
+}
 
 export function AppHeader({ user }: { user: User }) {
   const { signOut } = useSession();
@@ -35,10 +54,13 @@ export function AppHeader({ user }: { user: User }) {
           <BrandMark />
         </Link>
         <div className="flex items-center gap-3">
-          {DUMMY_MODE && (
-            <span className="hidden rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[11px] font-semibold text-accent sm:block">
-              DUMMY DATA MODE
-            </span>
+          <ModeBadge className="hidden sm:block" />
+          {user.role === 'ADMIN' && (
+            <Button asChild variant="ghost" size="sm" className="hidden gap-1.5 sm:inline-flex">
+              <Link href="/admin">
+                <ShieldCheck className="h-4 w-4" /> Admin
+              </Link>
+            </Button>
           )}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -67,6 +89,22 @@ export function AppHeader({ user }: { user: User }) {
               <DropdownMenuItem onClick={() => router.push('/dashboard')}>
                 <UserRound className="h-4 w-4" /> Dashboard
               </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => router.push('/checkout')}>
+                <ShoppingBag className="h-4 w-4" /> Demo store (ShopKart)
+              </DropdownMenuItem>
+              {DUMMY_MODE && (
+                <DropdownMenuItem
+                  onClick={() => {
+                    if (window.confirm('Reset all dummy data to the original seeds? You will be signed out.')) {
+                      resetDummyData();
+                      signOut();
+                      router.push('/login');
+                    }
+                  }}
+                >
+                  <RotateCcw className="h-4 w-4" /> Reset demo data
+                </DropdownMenuItem>
+              )}
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={() => {

@@ -1,38 +1,64 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import type { User } from '@/lib/types';
+import { api } from '@/lib/api';
+import {
+  clearSession,
+  getStoredSession,
+  saveSession,
+  subscribeSession,
+  updateStoredUser,
+  type StoredSession,
+} from '@/lib/session';
+import type { AuthSession, User } from '@/lib/types';
 
-const SESSION_KEY = 'paynexus_session';
-
+/**
+ * Signed-in user + JWT, persisted in localStorage (lib/session.ts) and kept in
+ * sync across components and tabs.
+ */
 export function useSession() {
-  const [user, setUser] = useState<User | null>(null);
+  const [session, setSession] = useState<StoredSession | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(SESSION_KEY);
-      setUser(raw ? (JSON.parse(raw) as User) : null);
-    } catch {
-      setUser(null);
-    }
+    const sync = () => setSession(getStoredSession());
+    sync();
     setLoading(false);
+    return subscribeSession(sync);
   }, []);
 
-  const signIn = useCallback((u: User) => {
-    window.localStorage.setItem(SESSION_KEY, JSON.stringify(u));
-    setUser(u);
+  const signIn = useCallback((s: AuthSession) => {
+    saveSession(s);
   }, []);
 
   const signOut = useCallback(() => {
-    window.localStorage.removeItem(SESSION_KEY);
-    setUser(null);
+    clearSession();
   }, []);
 
-  const refreshUser = useCallback((u: User) => {
-    window.localStorage.setItem(SESSION_KEY, JSON.stringify(u));
-    setUser(u);
+  /** Replace the cached user (e.g. after email verification). */
+  const setUser = useCallback((u: User) => {
+    updateStoredUser(u);
   }, []);
 
-  return { user, loading, signIn, signOut, refreshUser };
+  /** Re-fetch the current user from the server (GET /auth/me in live mode). */
+  const refreshUser = useCallback(async (): Promise<User | null> => {
+    if (!getStoredSession()) return null;
+    try {
+      const u = await api.me();
+      updateStoredUser(u);
+      return u;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  return {
+    user: session?.user ?? null,
+    accessToken: session?.accessToken ?? null,
+    loading,
+    signIn,
+    signOut,
+    setUser,
+    refreshUser,
+  };
 }

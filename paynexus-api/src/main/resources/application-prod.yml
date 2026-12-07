@@ -1,0 +1,16 @@
+# Production profile: no demo data, secrets are mandatory (startup fails if missing).
+paynexus:
+  security:
+    jwt-secret: ${PAYNEXUS_SECURITY_JWT_SECRET}
+    encryption-key: ${PAYNEXUS_SECURITY_ENCRYPTION_KEY}
+  seed:
+    demo-data: false
+  bootstrap:
+    admin:
+      password: ${PAYNEXUS_BOOTSTRAP_ADMIN_PASSWORD}
+
+springdoc:
+  swagger-ui:
+    enabled: ${PAYNEXUS_SWAGGER_ENABLED:false}
+  api-docs:
+    enabled: ${PAYNEXUS_SWAGGER_ENABLED:false}
