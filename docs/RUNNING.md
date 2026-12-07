@@ -54,6 +54,11 @@ instance's **internal** connection details; the API builds its JDBC URL from the
 environment variables, along with `PAYNEXUS_UI_BASE_URL` set to the public site URL and any SMTP settings
 you need; do not upload or commit a local `.env` file. No Docker Compose services are needed on Render.
 
+### Small VM without Docker (e.g. OCI Always Free, 1 GB)
+Build one jar (static UI included) on your laptop and run it on the VM with plain Java + PostgreSQL:
+`./oci-deploy/build-jar.sh` then `./oci-deploy/deploy.sh ubuntu@<VM_IP> --setup`. See
+[`oci-deploy/README.md`](../oci-deploy/README.md) for the OCI console steps and server settings.
+
 ## 5. Switching the UI between dummy and live data
 
 | Mode | How | Backend needed |
