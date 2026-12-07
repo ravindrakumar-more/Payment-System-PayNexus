@@ -1,6 +1,7 @@
 package com.paynexus.gateway.internal;
 
 import com.paynexus.identity.UserAccounts;
+import com.paynexus.shared.Ids;
 import com.paynexus.shared.config.PaynexusProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,8 +12,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Seeds the ShopKart demo merchant with well-known test credentials:
- * {@code pk_test_shopkart / sk_test_shopkart_demo}, webhook secret {@code whsec_shopkart_demo}.
+ * Seeds the ShopKart demo merchant (owned by the default admin). Its test credentials come from
+ * {@code PAYNEXUS_SEED_SHOPKART_*}; when not configured, random keys are generated (the owner can rotate them
+ * from the UI to see the secret).
  */
 @Component
 @Order(40)
@@ -49,7 +51,15 @@ class MerchantSeeder implements ApplicationRunner {
                 service.now());
         shopkart.decide(MerchantStatus.ACTIVE, "Seeded demo merchant", service.now());
         merchants.save(shopkart);
-        service.issueKeys(shopkart, "pk_test_shopkart", "sk_test_shopkart_demo", "whsec_shopkart_demo");
-        log.info("Seeded demo merchant ShopKart (X-API-KEY pk_test_shopkart / X-API-SECRET sk_test_shopkart_demo)");
+        var keys = properties.seed().shopkart();
+        String apiKey = orRandom(keys.apiKey(), "pk_test_" + Ids.random(24));
+        service.issueKeys(shopkart, apiKey, orRandom(keys.apiSecret(), "sk_test_" + Ids.random(40)),
+                orRandom(keys.webhookSecret(), "whsec_" + Ids.random(32)));
+        log.info("Seeded demo merchant ShopKart (X-API-KEY {}; secret from PAYNEXUS_SEED_SHOPKART_API_SECRET "
+                + "or generated)", apiKey);
+    }
+
+    private static String orRandom(String configured, String fallback) {
+        return configured == null || configured.isBlank() ? fallback : configured;
     }
 }

@@ -5,13 +5,17 @@
 spring:
   application:
     name: paynexus-api
+  config:
+    # Local development: secrets are read from a git-ignored .env file (repo root or this module).
+    # Generate one with scripts/generate-env.sh. In containers they come from real env variables.
+    import: "optional:file:.env[.properties],optional:file:../.env[.properties]"
   threads:
     virtual:
       enabled: true
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/paynexus}
     username: ${DB_USERNAME:paynexus}
-    password: ${DB_PASSWORD:paynexus}
+    password: ${DB_PASSWORD:}
   jpa:
     open-in-view: false
     hibernate:
@@ -53,17 +57,23 @@ springdoc:
 paynexus:
   ui-base-url: ${PAYNEXUS_UI_BASE_URL:http://localhost:3000}
   security:
+    # Secrets: no defaults anywhere in the repo. Startup fails with a clear message when missing.
+    jwt-secret: ${PAYNEXUS_JWT_SECRET:}
+    encryption-key: ${PAYNEXUS_ENCRYPTION_KEY:}
     jwt-ttl: 12h
     cors-allowed-origins: ${PAYNEXUS_CORS_ALLOWED_ORIGINS:http://localhost:3000}
-    # jwt-secret / encryption-key have dev-only defaults; set PAYNEXUS_SECURITY_JWT_SECRET and
-    # PAYNEXUS_SECURITY_ENCRYPTION_KEY everywhere else (the prod profile refuses to start without them).
   seed:
-    demo-data: ${PAYNEXUS_SEED_DEMO_DATA:true}
+    demo-data: ${PAYNEXUS_SEED_DEMO_DATA:false}
+    demo-password: ${PAYNEXUS_SEED_DEMO_PASSWORD:}
+    shopkart:
+      api-key: ${PAYNEXUS_SEED_SHOPKART_API_KEY:}
+      api-secret: ${PAYNEXUS_SEED_SHOPKART_API_SECRET:}
+      webhook-secret: ${PAYNEXUS_SEED_SHOPKART_WEBHOOK_SECRET:}
   bootstrap:
     admin:
       enabled: true
       email: ${PAYNEXUS_BOOTSTRAP_ADMIN_EMAIL:admin@paynexus.com}
-      password: ${PAYNEXUS_BOOTSTRAP_ADMIN_PASSWORD:demo@12345}
+      password: ${PAYNEXUS_BOOTSTRAP_ADMIN_PASSWORD:}
       full-name: Platform Admin
   identity:
     verification-ttl: 24h

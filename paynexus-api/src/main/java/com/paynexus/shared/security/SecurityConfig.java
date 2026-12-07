@@ -88,7 +88,12 @@ class SecurityConfig {
     }
 
     private static SecretKey jwtKey(PaynexusProperties properties) {
-        byte[] bytes = properties.security().jwtSecret().getBytes(StandardCharsets.UTF_8);
+        String secret = properties.security().jwtSecret();
+        if (secret == null || secret.isBlank()) {
+            throw new IllegalStateException("Missing PAYNEXUS_JWT_SECRET (paynexus.security.jwt-secret). "
+                    + "Run scripts/generate-env.sh or see .env.example.");
+        }
+        byte[] bytes = secret.getBytes(StandardCharsets.UTF_8);
         if (bytes.length < 32) {
             throw new IllegalStateException("paynexus.security.jwt-secret must be at least 32 bytes");
         }

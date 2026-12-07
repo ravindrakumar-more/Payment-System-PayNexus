@@ -167,7 +167,7 @@ redirects the customer after a payment. A checkout session can override it, but 
 ### Admin management (module `adminmgmt`)
 
 The first admin is **seeded at startup** from `paynexus.bootstrap.admin.*`
-(default `admin@paynexus.com` / `demo@12345`). Admins then onboard other admins from the UI.
+(email `PAYNEXUS_BOOTSTRAP_ADMIN_EMAIL`, default `admin@paynexus.com`; password `PAYNEXUS_BOOTSTRAP_ADMIN_PASSWORD`, which is required and has no default). Admins then onboard other admins from the UI.
 
 | Method | Path | Notes |
 |---|---|---|

@@ -93,7 +93,7 @@ export function LoginForm({
         </Button>
       </form>
 
-      {demoButtons !== 'none' && (
+      {demoButtons !== 'none' && DEMO_PASSWORD && (
         <div className={`grid gap-2 ${demoButtons === 'both' ? 'grid-cols-2' : 'grid-cols-1'}`}>
           {demoButtons === 'both' && (
             <Button type="button" variant="outline" size="sm" onClick={() => fill(DEMO_USER_EMAIL)}>

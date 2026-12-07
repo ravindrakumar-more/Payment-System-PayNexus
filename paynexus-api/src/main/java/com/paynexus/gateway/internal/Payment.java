@@ -5,6 +5,7 @@ import java.time.Instant;
 
 import com.paynexus.gateway.PaymentView;
 import com.paynexus.onboarding.PaymentMethodType;
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -14,7 +15,7 @@ import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "payments")
-class Payment {
+class Payment extends AssignedIdEntity {
 
     static final String SUCCESS = "SUCCESS";
     static final String FAILED = "FAILED";
@@ -86,7 +87,8 @@ class Payment {
                 refundedAmount, currency, instrumentId, instrumentLabel, type, status, failureReason, createdAt);
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 

@@ -2,6 +2,7 @@ package com.paynexus.gateway.internal;
 
 import java.time.Instant;
 
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -9,7 +10,7 @@ import jakarta.persistence.Table;
 /** Transactional outbox row for a merchant webhook; the dispatcher delivers and retries it. */
 @Entity
 @Table(name = "webhook_deliveries")
-class WebhookDelivery {
+class WebhookDelivery extends AssignedIdEntity {
 
     static final String PENDING = "PENDING";
     static final String DELIVERED = "DELIVERED";
@@ -67,7 +68,8 @@ class WebhookDelivery {
                 createdAt, deliveredAt, PENDING.equals(status) ? nextAttemptAt : null);
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 

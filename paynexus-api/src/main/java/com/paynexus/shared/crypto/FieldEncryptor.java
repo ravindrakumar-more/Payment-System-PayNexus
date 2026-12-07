@@ -25,7 +25,12 @@ public class FieldEncryptor {
     private final SecureRandom random = new SecureRandom();
 
     public FieldEncryptor(PaynexusProperties properties) {
-        byte[] raw = Base64.getDecoder().decode(properties.security().encryptionKey());
+        String configured = properties.security().encryptionKey();
+        if (configured == null || configured.isBlank()) {
+            throw new IllegalStateException("Missing PAYNEXUS_ENCRYPTION_KEY (paynexus.security.encryption-key). "
+                    + "Run scripts/generate-env.sh or see .env.example.");
+        }
+        byte[] raw = Base64.getDecoder().decode(configured.trim());
         if (raw.length != 32) {
             throw new IllegalStateException("paynexus.security.encryption-key must be a base64 encoded 32-byte key");
         }

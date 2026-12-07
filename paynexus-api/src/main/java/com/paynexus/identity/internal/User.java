@@ -5,6 +5,7 @@ import java.time.Instant;
 import com.paynexus.identity.Role;
 import com.paynexus.identity.UserView;
 import jakarta.persistence.Column;
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -14,7 +15,7 @@ import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "users")
-class User {
+class User extends AssignedIdEntity {
 
     @Id
     private String id;
@@ -72,7 +73,8 @@ class User {
         this.updatedAt = now;
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 

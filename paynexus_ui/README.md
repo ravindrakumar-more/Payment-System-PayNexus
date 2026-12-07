@@ -39,8 +39,8 @@ Seeded in dummy mode, and by the backend's dev seed (`paynexus.seed.demo-data=tr
 
 | Role | Email | Password | Notes |
 |---|---|---|---|
-| User | `demo@paynexus.com` | `demo@12345` | Aarav Sharma — verified, approved Visa •• 4242 + UPI `aarav@okhdfc`, funded wallet |
-| Admin | `admin@paynexus.com` | `demo@12345` | Owns the ShopKart demo merchant (`mrc_shopkart`, `pk_test_shopkart`) |
+| User | `demo@paynexus.com` | `NEXT_PUBLIC_DEMO_PASSWORD` | Aarav Sharma — verified, approved Visa •• 4242 + UPI `aarav@okhdfc`, funded wallet |
+| Admin | `admin@paynexus.com` | `NEXT_PUBLIC_DEMO_PASSWORD` | Owns the ShopKart demo merchant (`mrc_shopkart`) |
 
 The login page has **Fill user demo** / **Fill admin demo** buttons. Dummy mode also seeds
 `priya@paynexus.com` (pending debit card, pending merchant application) and `rahul@paynexus.com`

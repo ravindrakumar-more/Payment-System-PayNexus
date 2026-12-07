@@ -5,6 +5,7 @@ import java.time.Instant;
 
 import com.paynexus.onboarding.InstrumentView;
 import com.paynexus.onboarding.PaymentMethodType;
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -13,7 +14,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "payment_instruments")
-class PaymentInstrument {
+class PaymentInstrument extends AssignedIdEntity {
 
     @Id
     private String id;
@@ -46,7 +47,8 @@ class PaymentInstrument {
         return new InstrumentView(id, requestId, userId, type, displayLabel, bankName, dailyLimit, status, approvedAt);
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 }

@@ -3,6 +3,7 @@ package com.paynexus.wallet.internal;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -10,7 +11,7 @@ import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "wallets")
-class Wallet {
+class Wallet extends AssignedIdEntity {
 
     @Id
     private String id;
@@ -46,7 +47,8 @@ class Wallet {
         return new WalletDtos.WalletView(id, userId, balance, "INR", initialCreditGranted, updatedAt);
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 

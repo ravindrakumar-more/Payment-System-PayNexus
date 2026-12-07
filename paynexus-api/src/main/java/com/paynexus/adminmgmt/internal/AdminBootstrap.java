@@ -33,8 +33,11 @@ class AdminBootstrap implements ApplicationRunner {
         if (!admin.enabled() || !users.admins().isEmpty()) {
             return;
         }
+        if (admin.password() == null || admin.password().isBlank()) {
+            throw new IllegalStateException("No admin exists yet and PAYNEXUS_BOOTSTRAP_ADMIN_PASSWORD is not set. "
+                    + "Set it (see .env.example) so the default admin can be created.");
+        }
         users.createAdmin(admin.fullName(), admin.email(), admin.phone(), admin.password());
-        log.warn("Bootstrapped default admin {} — change its password / override PAYNEXUS_BOOTSTRAP_ADMIN_* "
-                + "in any shared environment.", admin.email());
+        log.info("Bootstrapped default admin {} (password from PAYNEXUS_BOOTSTRAP_ADMIN_PASSWORD)", admin.email());
     }
 }

@@ -3,13 +3,14 @@ package com.paynexus.gateway.internal;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "refunds")
-class Refund {
+class Refund extends AssignedIdEntity {
 
     @Id
     private String id;
@@ -37,5 +38,10 @@ class Refund {
 
     GatewayDtos.RefundView toView() {
         return new GatewayDtos.RefundView(id, paymentId, amount, reason, status, createdAt);
+    }
+
+    @Override
+    public String getId() {
+        return id;
     }
 }

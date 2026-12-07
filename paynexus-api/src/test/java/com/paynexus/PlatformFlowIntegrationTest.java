@@ -25,6 +25,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -38,6 +40,25 @@ import org.springframework.web.util.UriComponentsBuilder;
 class PlatformFlowIntegrationTest {
 
     static final List<Object> EVENTS = new CopyOnWriteArrayList<>();
+
+    // Every credential is generated per run: no secret material lives in the repository, not even for tests.
+    static final String DEMO_PASSWORD = "Demo" + UUID.randomUUID() + "1";
+    static final String ADMIN_PASSWORD = "Admin" + UUID.randomUUID() + "1";
+    static final String SHOPKART_KEY = "pk_test_" + UUID.randomUUID().toString().replace("-", "");
+    static final String SHOPKART_SECRET = "sk_test_" + UUID.randomUUID().toString().replace("-", "");
+
+    @DynamicPropertySource
+    static void secrets(DynamicPropertyRegistry registry) {
+        byte[] aes = new byte[32];
+        new java.security.SecureRandom().nextBytes(aes);
+        registry.add("paynexus.security.jwt-secret", () -> UUID.randomUUID() + "-" + UUID.randomUUID());
+        registry.add("paynexus.security.encryption-key", () -> java.util.Base64.getEncoder().encodeToString(aes));
+        registry.add("paynexus.bootstrap.admin.password", () -> ADMIN_PASSWORD);
+        registry.add("paynexus.seed.demo-data", () -> "true");
+        registry.add("paynexus.seed.demo-password", () -> DEMO_PASSWORD);
+        registry.add("paynexus.seed.shopkart.api-key", () -> SHOPKART_KEY);
+        registry.add("paynexus.seed.shopkart.api-secret", () -> SHOPKART_SECRET);
+    }
 
     @TestConfiguration
     static class EventCapture {
@@ -146,7 +167,7 @@ class PlatformFlowIntegrationTest {
     @Test
     void securityRulesAreEnforced() {
         assertThat(call(HttpMethod.GET, "/api/v1/wallet", null, null).status()).isEqualTo(401);
-        String user = login("demo@paynexus.com", "demo@12345");
+        String user = login("demo@paynexus.com", DEMO_PASSWORD);
         assertThat(call(HttpMethod.GET, "/api/v1/admin/requests", null, bearer(user)).status()).isEqualTo(403);
         assertThat(call(HttpMethod.GET, "/gateway/v1/payments?orderId=x", null, merchantKeys("pk_test_shopkart", "wrong"))
                 .status()).isEqualTo(401);
@@ -197,7 +218,7 @@ class PlatformFlowIntegrationTest {
         assertThat(call(HttpMethod.POST, "/api/v1/requests", card, bearer(token)).status())
                 .as("one pending per type").isEqualTo(409);
 
-        String admin = login("admin@paynexus.com", "demo@12345");
+        String admin = login("admin@paynexus.com", ADMIN_PASSWORD);
         String requestId = created.str("id");
         assertThat(call(HttpMethod.POST, "/api/v1/admin/requests/" + requestId + "/decision",
                 Map.of("decision", "REJECTED"), bearer(admin)).status()).as("reason required").isEqualTo(422);
@@ -218,7 +239,7 @@ class PlatformFlowIntegrationTest {
 
     @Test
     void fundRequestIsAutoApprovedWhenNoAdminActs() throws Exception {
-        String user = login("demo@paynexus.com", "demo@12345");
+        String user = login("demo@paynexus.com", DEMO_PASSWORD);
         BigDecimal before = eventually(() -> balance(user), b -> b.signum() > 0);
         Res fr = call(HttpMethod.POST, "/api/v1/wallet/fund-requests", Map.of("amount", 1234, "reason", "Top up please"),
                 bearer(user));
@@ -235,12 +256,12 @@ class PlatformFlowIntegrationTest {
 
     @Test
     void merchantCheckoutPaymentCallbackAndRefund() throws Exception {
-        HttpHeaders shopkart = merchantKeys("pk_test_shopkart", "sk_test_shopkart_demo");
-        String user = login("demo@paynexus.com", "demo@12345");
+        HttpHeaders shopkart = merchantKeys(SHOPKART_KEY, SHOPKART_SECRET);
+        String user = login("demo@paynexus.com", DEMO_PASSWORD);
         eventually(() -> balance(user), b -> b.signum() > 0);
 
         String orderId = "ORD-" + UUID.randomUUID().toString().substring(0, 8);
-        HttpHeaders withIdem = merchantKeys("pk_test_shopkart", "sk_test_shopkart_demo");
+        HttpHeaders withIdem = merchantKeys(SHOPKART_KEY, SHOPKART_SECRET);
         withIdem.set("Idempotency-Key", orderId);
         Map<String, Object> sessionBody = Map.of("amount", 2499, "orderId", orderId, "description", "Headphones");
         Res session = call(HttpMethod.POST, "/gateway/v1/checkout/sessions", sessionBody, withIdem);
@@ -310,7 +331,7 @@ class PlatformFlowIntegrationTest {
 
     @Test
     void adminInviteOnboardingAndGuards() {
-        String admin = login("admin@paynexus.com", "demo@12345");
+        String admin = login("admin@paynexus.com", ADMIN_PASSWORD);
         String email = "ops-" + UUID.randomUUID().toString().substring(0, 6) + "@paynexus.com";
         Res invite = call(HttpMethod.POST, "/api/v1/admin/invites", Map.of("email", email), bearer(admin));
         assertThat(invite.status()).isEqualTo(201);
@@ -339,8 +360,8 @@ class PlatformFlowIntegrationTest {
 
     @Test
     void merchantOnboardingKeysAndApiAccess() {
-        String user = login("demo@paynexus.com", "demo@12345");
-        String admin = login("admin@paynexus.com", "demo@12345");
+        String user = login("demo@paynexus.com", DEMO_PASSWORD);
+        String admin = login("admin@paynexus.com", ADMIN_PASSWORD);
         Res applied = call(HttpMethod.POST, "/api/v1/merchants", Map.of("name", "Aarav Books",
                 "website", "https://books.example.com", "callbackUrl", "https://books.example.com/paynexus/callback"),
                 bearer(user));

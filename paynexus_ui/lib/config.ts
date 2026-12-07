@@ -15,8 +15,12 @@ export const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhos
 export const PAYMENT_API_BASE =
   process.env.NEXT_PUBLIC_PAYMENT_API_BASE_URL ?? 'http://localhost:8080/gateway/v1';
 
-/** Demo credentials — seeded in dummy mode and by the backend's dev seed. */
-export const DEMO_PASSWORD = 'demo@12345';
+/**
+ * Demo account password. Not committed anywhere: set NEXT_PUBLIC_DEMO_PASSWORD in .env.local (see
+ * .env.example). Dummy mode seeds its demo users with it; live mode must match the backend's
+ * PAYNEXUS_SEED_DEMO_PASSWORD. When empty, demo hints and "Fill demo" buttons are hidden.
+ */
+export const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? '';
 export const DEMO_USER_EMAIL = 'demo@paynexus.com';
 export const DEMO_ADMIN_EMAIL = 'admin@paynexus.com';
 

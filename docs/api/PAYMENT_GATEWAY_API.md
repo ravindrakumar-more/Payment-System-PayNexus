@@ -17,8 +17,9 @@ the customer comes back to your `callbackUrl` with a signed result → (optional
 4. Click **Generate API keys**. You get `apiKey` (`pk_test_...`), `apiSecret` (`sk_test_...`) and `webhookSecret`
    (`whsec_...`). The secrets are shown **once**. Rotating them invalidates the old ones.
 
-Dev seed: the demo merchant **ShopKart** has `X-API-KEY: pk_test_shopkart` / `X-API-SECRET: sk_test_shopkart_demo`
-and webhook secret `whsec_shopkart_demo`. These are only seeded when `paynexus.seed.demo-data=true`.
+Dev seed: when `PAYNEXUS_SEED_DEMO_DATA=true`, the demo merchant **ShopKart** (`mrc_shopkart`) is created with the
+credentials from `PAYNEXUS_SEED_SHOPKART_API_KEY` / `_API_SECRET` / `_WEBHOOK_SECRET` in your git-ignored `.env`
+(`scripts/generate-env.sh` fills them; the secret values are random per machine and are never committed).
 
 ## 1. Authentication
 
@@ -197,16 +198,19 @@ X-PayNexus-Signature: t=1765102500,v1=<hex(HMAC_SHA256(webhookSecret, t + "." + 
 ## 6. Quick start (curl)
 
 ```bash
+# Load the ShopKart test keys from your local .env (never hard-code secrets)
+set -a; source .env; set +a
+
 # 1. Merchant server creates a session
 curl -s -X POST http://localhost:8080/gateway/v1/checkout/sessions \
-  -H 'X-API-KEY: pk_test_shopkart' -H 'X-API-SECRET: sk_test_shopkart_demo' \
+  -H "X-API-KEY: $PAYNEXUS_SEED_SHOPKART_API_KEY" -H "X-API-SECRET: $PAYNEXUS_SEED_SHOPKART_API_SECRET" \
   -H 'Content-Type: application/json' -H "Idempotency-Key: $(uuidgen)" \
   -d '{"amount":2499,"orderId":"ORD-1001","description":"Headphones"}'
 
-# 2. Open checkoutUrl in a browser, sign in as demo@paynexus.com / demo@12345, pay.
+# 2. Open checkoutUrl in a browser, sign in as demo@paynexus.com ($PAYNEXUS_SEED_DEMO_PASSWORD), pay.
 # 3. You land on the callbackUrl with ?status=SUCCESS&paynexus_signature=...
 
 # 4. Confirm server-side
 curl -s http://localhost:8080/gateway/v1/payments/pay_xxx \
-  -H 'X-API-KEY: pk_test_shopkart' -H 'X-API-SECRET: sk_test_shopkart_demo'
+  -H "X-API-KEY: $PAYNEXUS_SEED_SHOPKART_API_KEY" -H "X-API-SECRET: $PAYNEXUS_SEED_SHOPKART_API_SECRET"
 ```

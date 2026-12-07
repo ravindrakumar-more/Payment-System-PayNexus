@@ -2,6 +2,7 @@ package com.paynexus.gateway.internal;
 
 import java.time.Instant;
 
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -11,7 +12,7 @@ import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "merchants")
-class Merchant {
+class Merchant extends AssignedIdEntity {
 
     @Id
     private String id;
@@ -87,7 +88,8 @@ class Merchant {
         return status == MerchantStatus.ACTIVE;
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 

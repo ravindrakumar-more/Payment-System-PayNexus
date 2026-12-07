@@ -3,6 +3,7 @@ package com.paynexus.gateway.internal;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -10,7 +11,7 @@ import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "checkout_sessions")
-class CheckoutSession {
+class CheckoutSession extends AssignedIdEntity {
 
     static final String CREATED = "CREATED";
     static final String COMPLETED = "COMPLETED";
@@ -73,7 +74,8 @@ class CheckoutSession {
         this.completedAt = now;
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 

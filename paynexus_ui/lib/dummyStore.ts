@@ -68,13 +68,20 @@ export interface DbShape {
   sessions: DbCheckoutSession[];
 }
 
-/** ShopKart — the built-in demo merchant (same ids/keys as the backend dev seed). */
+/** Random hex string; used so no key material is hard-coded, even for the in-browser simulation. */
+function randomHex(bytes: number): string {
+  const buf = new Uint8Array(bytes);
+  globalThis.crypto.getRandomValues(buf);
+  return Array.from(buf, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** ShopKart — the built-in demo merchant. Keys are generated per browser (dummy mode only). */
 export const SHOPKART = {
   id: 'mrc_shopkart',
   name: 'ShopKart',
-  apiKey: 'pk_test_shopkart',
-  apiSecret: 'sk_test_shopkart_demo',
-  webhookSecret: 'whsec_shopkart_demo',
+  apiKey: `pk_test_${randomHex(12)}`,
+  apiSecret: `sk_test_${randomHex(20)}`,
+  webhookSecret: `whsec_${randomHex(16)}`,
 } as const;
 
 export const DEMO_PRODUCTS: DemoProduct[] = [

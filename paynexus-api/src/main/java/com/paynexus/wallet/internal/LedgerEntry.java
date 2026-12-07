@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 
 import com.paynexus.wallet.LedgerReason;
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -12,7 +13,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "wallet_ledger")
-class LedgerEntry {
+class LedgerEntry extends AssignedIdEntity {
 
     enum Type { CREDIT, DEBIT }
 
@@ -50,5 +51,10 @@ class LedgerEntry {
     WalletDtos.LedgerView toView() {
         return new WalletDtos.LedgerView(id, type.name(), amount, balanceAfter, reason, reference, description,
                 createdAt);
+    }
+
+    @Override
+    public String getId() {
+        return id;
     }
 }

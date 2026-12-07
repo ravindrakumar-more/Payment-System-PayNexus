@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 
 import com.paynexus.onboarding.PaymentMethodType;
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -13,7 +14,7 @@ import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "payment_method_requests")
-class PaymentMethodRequest {
+class PaymentMethodRequest extends AssignedIdEntity {
 
     @Id
     private String id;
@@ -117,7 +118,8 @@ class PaymentMethodRequest {
         };
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 

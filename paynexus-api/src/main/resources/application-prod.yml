@@ -1,8 +1,8 @@
 # Production profile: no demo data, secrets are mandatory (startup fails if missing).
 paynexus:
   security:
-    jwt-secret: ${PAYNEXUS_SECURITY_JWT_SECRET}
-    encryption-key: ${PAYNEXUS_SECURITY_ENCRYPTION_KEY}
+    jwt-secret: ${PAYNEXUS_JWT_SECRET}
+    encryption-key: ${PAYNEXUS_ENCRYPTION_KEY}
   seed:
     demo-data: false
   bootstrap:

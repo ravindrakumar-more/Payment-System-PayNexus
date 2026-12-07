@@ -3,6 +3,7 @@ package com.paynexus.wallet.internal;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -12,7 +13,7 @@ import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "fund_requests")
-class FundRequest {
+class FundRequest extends AssignedIdEntity {
 
     enum Status { PENDING, APPROVED, REJECTED }
 
@@ -64,7 +65,8 @@ class FundRequest {
                 adminNote, requestedAt, status == Status.PENDING ? autoApproveAt : null, decidedAt, decidedBy);
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 

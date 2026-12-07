@@ -29,8 +29,14 @@ export function DummyModeBanner() {
         <span className="font-semibold">Dummy data mode is ON.</span> All data lives in this
         browser only — no backend needed. Use{' '}
         <span className="font-semibold">{DEMO_USER_EMAIL}</span> (user) or{' '}
-        <span className="font-semibold">{DEMO_ADMIN_EMAIL}</span> (admin), password{' '}
-        <span className="font-semibold">{DEMO_PASSWORD}</span>.
+        <span className="font-semibold">{DEMO_ADMIN_EMAIL}</span> (admin)
+        {DEMO_PASSWORD ? (
+          <>
+            , password <span className="font-semibold">{DEMO_PASSWORD}</span>.
+          </>
+        ) : (
+          <> — set NEXT_PUBLIC_DEMO_PASSWORD in .env.local to enable the demo accounts.</>
+        )}
       </p>
     </div>
   );

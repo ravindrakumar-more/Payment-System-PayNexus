@@ -2,6 +2,7 @@ package com.paynexus.adminmgmt.internal;
 
 import java.time.Instant;
 
+import com.paynexus.shared.jpa.AssignedIdEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -10,7 +11,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "admin_invites")
-class AdminInvite {
+class AdminInvite extends AssignedIdEntity {
 
     @Id
     private String id;
@@ -59,7 +60,8 @@ class AdminInvite {
         return new AdminDtos.InviteView(id, email, invitedByName, effectiveStatus(now), createdAt, expiresAt);
     }
 
-    String getId() {
+    @Override
+    public String getId() {
         return id;
     }
 
