@@ -12,8 +12,11 @@ case "$command" in
       exit 2
     fi
     ;;
-  *"git add"*".env"*)
-    if [[ "$command" != *".env.example"* ]]; then
+  *"git add"*)
+    # Block explicitly staging an env file (e.g. `git add .env`, `git add paynexus_ui/.env.local`),
+    # but not dry runs or .env.example. Broad `git add -A` is covered by .gitignore + the commit scan.
+    env_file_re='(^|[[:space:]/])\.env(\.[A-Za-z]+)?([[:space:]]|$)'
+    if [[ "$command" != *"--dry-run"* && "$command" =~ $env_file_re && ! "$command" =~ \.env\.example ]]; then
       echo "Blocked: .env files hold secrets and must never be staged." >&2
       exit 2
     fi

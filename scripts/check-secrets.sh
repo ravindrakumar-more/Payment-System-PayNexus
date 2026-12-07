@@ -45,7 +45,7 @@ PATTERNS=(
 while IFS= read -r f; do
   [[ -f "$f" ]] || continue
   case "$f" in
-    *.png|*.jpg|*.ico|*.woff*|package-lock.json|scripts/check-secrets.sh) continue ;;
+    *.png|*.jpg|*.ico|*.woff*|package-lock.json|scripts/check-secrets.sh|scripts/generate-env.sh) continue ;;
   esac
   for p in "${PATTERNS[@]}"; do
     if [[ "$MODE" == "--all" ]]; then

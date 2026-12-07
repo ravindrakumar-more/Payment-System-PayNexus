@@ -1012,18 +1012,24 @@ export const dummyApi: PayNexusApi = {
     if (!inst) throw notFound('Payment method not found.', 'instrument_not_found');
     if (inst.status !== 'ACTIVE') throw unprocessable('This payment method is inactive.', 'instrument_inactive');
 
+    // Same order and outcome as the backend (GatewayService.decide): business declines are recorded as
+    // FAILED payments (customer may retry with another method), not thrown as errors.
     const since = startOfToday();
     const spentToday = d.transactions
-      .filter((t) => t.instrumentId === inst.id && t.status === 'SUCCESS' && Date.parse(t.createdAt) >= since)
-      .reduce((sum, t) => sum + t.amount, 0);
-    if (spentToday + s.amount > inst.dailyLimit) {
-      throw unprocessable('Daily limit exceeded for this payment method', 'limit_exceeded');
-    }
+      .filter(
+        (t) =>
+          t.instrumentId === inst.id &&
+          (t.status === 'SUCCESS' || t.status === 'PARTIALLY_REFUNDED') &&
+          Date.parse(t.createdAt) >= since
+      )
+      .reduce((sum, t) => sum + t.amount - (t.refundedAmount ?? 0), 0);
 
     const wallet = walletFor(d, me.id);
     let failureReason: string | undefined;
     if (String(Math.floor(s.amount)).endsWith(DECLINE_AMOUNT_SUFFIX)) {
       failureReason = 'Payment declined by issuing bank';
+    } else if (spentToday + s.amount > inst.dailyLimit) {
+      failureReason = 'Daily limit exceeded for this payment method';
     } else if (wallet.balance < s.amount) {
       failureReason = 'Insufficient wallet balance';
     }

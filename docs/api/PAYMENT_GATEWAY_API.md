@@ -41,7 +41,7 @@ with the same key returns the original object instead of creating a new one.
 ```
 
 Codes: `invalid_request`, `unauthorized`, `session_not_found`, `session_expired`, `session_completed`,
-`instrument_not_found`, `instrument_inactive`, `limit_exceeded`, `insufficient_funds`, `duplicate_order`,
+`session_closed`, `merchant_inactive`, `instrument_not_found`, `instrument_inactive`, `duplicate_order`,
 `invalid_callback_url`, `refund_exceeds_amount`, `payment_not_found`.
 
 ---
@@ -97,11 +97,15 @@ Returns the same object. `status` is one of `CREATED` · `COMPLETED` · `CANCELL
 3. PayNexus processes the payment:
    1. Checks that the session is `CREATED` and not expired.
    2. Checks that the instrument belongs to the customer and is `ACTIVE`.
-   3. Checks the instrument's daily limit (successful payments today plus this amount) → `limit_exceeded`.
-   4. Simulates the issuer: amounts whose rupee part ends in **01** (e.g. ₹1001, ₹2501) are declined. You can change this with
+   3. Simulates the issuer: amounts whose rupee part ends in **01** (e.g. ₹1001, ₹2501) are declined. You can change this with
       `paynexus.gateway.decline-amount-suffix`.
-   5. Debits the customer's wallet → `insufficient_funds` if the balance is too low.
+   4. Checks the instrument's daily limit (net successful payments today plus this amount).
+   5. Debits the customer's wallet.
    6. Stores the payment and queues the webhook.
+
+   A decline in steps 3–5 doesn't produce an HTTP error. It is stored as a **FAILED** payment with a
+   `failureReason` (`Payment declined by issuing bank`, `Daily limit exceeded for this payment method` or
+   `Insufficient wallet balance`), and a `payment.failed` webhook is sent.
 4. **Success:** the customer is redirected to your `callbackUrl`.
    **Failure:** the customer can retry with another method, or go back to your site with a `FAILED` status.
    **Cancel:** they go back with a `CANCELLED` status.
