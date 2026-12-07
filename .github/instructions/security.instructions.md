@@ -1,8 +1,8 @@
-# Security and secret-handling rules
-
 ---
 applyTo: "**"
 ---
+
+# Security and secret-handling rules
 
 - Never read, print, or edit `.env` or `.env.local`; use `.env.example`. Never commit secrets, including
   development-only placeholder values. Use git-ignored local env files or the hosting platform's secret
