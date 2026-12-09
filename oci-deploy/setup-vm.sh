@@ -89,6 +89,8 @@ PAYNEXUS_BOOTSTRAP_ADMIN_EMAIL=admin@paynexus.com
 PAYNEXUS_BOOTSTRAP_ADMIN_PASSWORD=${ADMIN_PASS}
 PAYNEXUS_UI_BASE_URL=${PUBLIC_URL}
 PAYNEXUS_CORS_ALLOWED_ORIGINS=${PUBLIC_URL}
+# Seed the ShopKart merchant only; production demo users remain disabled.
+PAYNEXUS_SEED_SHOPKART_ENABLED=true
 # false = emails are only logged (journalctl -u paynexus). For real mail set true + MAIL_HOST/PORT/USERNAME/PASSWORD.
 PAYNEXUS_MAIL_ENABLED=false
 # JVM sizing for 1 GB RAM; raise -Xmx on bigger machines.
@@ -100,6 +102,11 @@ else
   echo "    exists — keeping it"
   DB_PASS="$(awk -F= '$1=="DB_PASSWORD"{sub(/^[^=]*=/,"");print;exit}' "$ENV_FILE")"
 fi
+[[ -n "$DB_PASS" ]] || { echo "DB_PASSWORD is missing from $ENV_FILE" >&2; exit 1; }
+# Existing installations also get the ShopKart-only seed enabled without enabling demo users.
+if ! grep -q '^PAYNEXUS_SEED_SHOPKART_ENABLED=' "$ENV_FILE"; then
+  printf '\nPAYNEXUS_SEED_SHOPKART_ENABLED=true\n' >> "$ENV_FILE"
+fi
 # systemd reads the env file as root, so it can stay private to the env folder's owner.
 chown --reference="$ENV_DIR" "$ENV_FILE"
 chmod 600 "$ENV_FILE"
@@ -107,7 +114,9 @@ chmod 600 "$ENV_FILE"
 echo "==> PostgreSQL database + user"
 cd /
 if [[ "$(sudo -u postgres psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='paynexus'")" != 1 ]]; then
-  sudo -u postgres psql -q -v pw="$DB_PASS" -c "CREATE ROLE paynexus LOGIN PASSWORD :'pw'"
+  sudo -u postgres psql -q -v ON_ERROR_STOP=1 -v pw="$DB_PASS" <<'SQL'
+CREATE ROLE paynexus LOGIN PASSWORD :'pw';
+SQL
 fi
 if [[ "$(sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='paynexus'")" != 1 ]]; then
   sudo -u postgres createdb -O paynexus paynexus

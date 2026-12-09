@@ -66,6 +66,7 @@ paynexus:
     demo-data: ${PAYNEXUS_SEED_DEMO_DATA:false}
     demo-password: ${PAYNEXUS_SEED_DEMO_PASSWORD:}
     shopkart:
+      enabled: ${PAYNEXUS_SEED_SHOPKART_ENABLED:false}
       api-key: ${PAYNEXUS_SEED_SHOPKART_API_KEY:}
       api-secret: ${PAYNEXUS_SEED_SHOPKART_API_SECRET:}
       webhook-secret: ${PAYNEXUS_SEED_SHOPKART_WEBHOOK_SECRET:}

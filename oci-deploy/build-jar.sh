@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds ONE runnable jar (static Next.js UI + Spring Boot API) on your dev machine — no Docker needed.
-# Mirrors the repository-root Dockerfile: UI is exported as static files, copied into
-# paynexus-api/src/main/resources/static, then packaged into the Spring Boot jar.
+# Mirrors the repository-root Dockerfile: UI is exported as static files, copied into Maven's generated
+# target/classes/static directory, then packaged into the Spring Boot jar. Source resources are untouched.
 #
 #   ./oci-deploy/build-jar.sh              # npm ci + UI export + mvn package
 #   ./oci-deploy/build-jar.sh --no-install # reuse existing paynexus_ui/node_modules
@@ -12,7 +12,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 UI_DIR="$ROOT/paynexus_ui"
 API_DIR="$ROOT/paynexus-api"
-STATIC_DIR="$API_DIR/src/main/resources/static"
+CLASSES_STATIC_DIR="$API_DIR/target/classes/static"
 DIST_DIR="$ROOT/oci-deploy/dist"
 INSTALL=true
 
@@ -42,14 +42,6 @@ if [[ -z "${JAVA_HOME:-}" || "$(java_major "$JAVA_HOME/bin/java")" -lt 25 ]]; th
 fi
 echo "Using Java: $( ( [[ -n "${JAVA_HOME:-}" ]] && "$JAVA_HOME/bin/java" -version || java -version ) 2>&1 | head -1)"
 
-# The static dir is generated, never hand-written. Refuse to clobber something unexpected.
-if [[ -e "$STATIC_DIR" && ! -f "$STATIC_DIR/.generated-by-build-jar" ]]; then
-  echo "$STATIC_DIR already exists and was not created by this script — move it away first." >&2
-  exit 1
-fi
-cleanup() { rm -rf "$STATIC_DIR"; }
-trap cleanup EXIT
-
 echo "==> 1/3 Building static UI (live API mode, same-origin URLs)"
 cd "$UI_DIR"
 if [[ "$INSTALL" == true || ! -d node_modules ]]; then
@@ -65,14 +57,13 @@ NEXT_TELEMETRY_DISABLED=1 \
   npm run build
 [[ -f out/index.html ]] || { echo "UI export failed: out/index.html missing" >&2; exit 1; }
 
-echo "==> 2/3 Copying UI into Spring Boot static resources"
-rm -rf "$STATIC_DIR"
-mkdir -p "$STATIC_DIR"
-cp -R out/. "$STATIC_DIR/"
-touch "$STATIC_DIR/.generated-by-build-jar"
+echo "==> 2/3 Preparing Maven output and copying static UI"
+cd "$API_DIR"
+./mvnw -B -q clean process-resources
+mkdir -p "$CLASSES_STATIC_DIR"
+cp -R "$UI_DIR/out/." "$CLASSES_STATIC_DIR/"
 
 echo "==> 3/3 Packaging Spring Boot jar (tests skipped: they need Docker/Testcontainers)"
-cd "$API_DIR"
 ./mvnw -B -q package -DskipTests
 
 JAR="$API_DIR/target/paynexus-api.jar"

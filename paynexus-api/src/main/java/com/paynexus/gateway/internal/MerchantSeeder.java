@@ -39,7 +39,8 @@ class MerchantSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        if (!properties.seed().demoData() || merchants.existsById(SHOPKART_ID)) {
+        var keys = properties.seed().shopkart();
+        if ((!properties.seed().demoData() && !keys.enabled()) || merchants.existsById(SHOPKART_ID)) {
             return;
         }
         var owner = users.admins().stream().findFirst();
@@ -51,7 +52,6 @@ class MerchantSeeder implements ApplicationRunner {
                 service.now());
         shopkart.decide(MerchantStatus.ACTIVE, "Seeded demo merchant", service.now());
         merchants.save(shopkart);
-        var keys = properties.seed().shopkart();
         String apiKey = orRandom(keys.apiKey(), "pk_test_" + Ids.random(24));
         service.issueKeys(shopkart, apiKey, orRandom(keys.apiSecret(), "sk_test_" + Ids.random(40)),
                 orRandom(keys.webhookSecret(), "whsec_" + Ids.random(32)));

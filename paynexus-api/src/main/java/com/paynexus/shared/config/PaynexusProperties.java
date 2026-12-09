@@ -31,14 +31,18 @@ public record PaynexusProperties(
     /**
      * @param demoData     seeds demo users, instruments and the ShopKart demo merchant (turn off in production)
      * @param demoPassword password for the seeded demo users; seeding of users is skipped when blank
-     * @param shopkart     optional fixed test credentials for the ShopKart demo merchant; random when blank
+     * @param shopkart     optional ShopKart-only seeding and credentials; random credentials when blank
      */
     public record Seed(
             @DefaultValue("false") boolean demoData,
             String demoPassword,
             @DefaultValue Shopkart shopkart) {
 
-        public record Shopkart(String apiKey, String apiSecret, String webhookSecret) {
+        public record Shopkart(
+                @DefaultValue("false") boolean enabled,
+                String apiKey,
+                String apiSecret,
+                String webhookSecret) {
         }
     }
 

@@ -41,6 +41,7 @@ from `db.properties.example`. The actual `db.properties` is git-ignored.
 |---|---|---|
 | `PAYNEXUS_SEED_DEMO_DATA` | `false` | Seeds `demo@paynexus.com` (approved Visa + UPI, ₹50k), `priya@paynexus.com` (pending debit card) and the ShopKart merchant |
 | `PAYNEXUS_SEED_DEMO_PASSWORD` | — | Password of the seeded users. When empty, the users aren't seeded |
+| `PAYNEXUS_SEED_SHOPKART_ENABLED` | `false` | Seeds only the ShopKart merchant when demo data is disabled; useful for production VM deployments using the built-in ShopKart checkout |
 | `PAYNEXUS_SEED_SHOPKART_API_KEY` / `_API_SECRET` / `_WEBHOOK_SECRET` | random | ShopKart test credentials |
 
 ## Business rules

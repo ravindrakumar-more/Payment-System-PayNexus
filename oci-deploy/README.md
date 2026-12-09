@@ -13,7 +13,7 @@ same address, so no CORS or URL settings are needed for the UI itself.
 
 | File | Runs on | Purpose |
 |---|---|---|
-| `build-jar.sh` | laptop | UI build → copy into `paynexus-api/src/main/resources/static` → `mvnw package` → `dist/paynexus-api.jar` |
+| `build-jar.sh` | laptop | UI build → copy into Maven's generated `target/classes/static` → `mvnw package` → `dist/paynexus-api.jar` |
 | `deploy.sh` | laptop | Uploads the jar, restarts the service, waits for health. `--setup` runs `setup-vm.sh` on the VM first |
 | `setup-vm.sh` | VM (root) | One-time setup: swap, Java, PostgreSQL tuned for low memory, secrets, systemd unit, firewall. Safe to run again |
 | `env-setup.sh` | VM (root) | Installs **only** the runtime: Java 25 JRE (to run the jar) and PostgreSQL tuned for about 100 MB. `--no-postgres` installs Java only. `setup-vm.sh` calls it |
@@ -118,7 +118,7 @@ All settings are in **`/techravi-apps/env/paynexus.env`**. Edit it with `sudo na
 | `PAYNEXUS_UI_BASE_URL`, `PAYNEXUS_CORS_ALLOWED_ORIGINS` | `http://<VM_IP>:8080` | When you add a domain or HTTPS. Use the URL people actually open, since it is used in email links |
 | `PAYNEXUS_MAIL_ENABLED` | `false` (emails are only **logged**; read the verification links with `journalctl -u paynexus`) | Set it to `true` and add `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` to send real email (Gmail app password, Brevo, OCI Email Delivery, …) |
 | `PAYNEXUS_BOOTSTRAP_ADMIN_EMAIL` | `admin@paynexus.com` | Before the first start, if you want a different admin email |
-| `SPRING_PROFILES_ACTIVE` | `prod` (no demo data, Swagger off) | For a demo with sample users, remove this line and add `PAYNEXUS_SEED_DEMO_DATA=true` and `PAYNEXUS_SEED_DEMO_PASSWORD=<pwd>`. Set `PAYNEXUS_SWAGGER_ENABLED=true` to turn on `/swagger-ui.html` |
+| `SPRING_PROFILES_ACTIVE` | `prod` (no demo users, Swagger off) | Keep production profile. `PAYNEXUS_SEED_SHOPKART_ENABLED=true` seeds only the ShopKart merchant; demo users remain disabled. For sample users too, add `PAYNEXUS_SEED_DEMO_DATA=true` and `PAYNEXUS_SEED_DEMO_PASSWORD=<pwd>`. Set `PAYNEXUS_SWAGGER_ENABLED=true` to turn on `/swagger-ui.html` |
 | `JAVA_OPTS` | `-Xmx320m …` (sized for 1 GB) | Raise `-Xmx` on a bigger shape (for example `-Xmx2g` on an A1 with 6 GB+) |
 
 **Back up `PAYNEXUS_ENCRYPTION_KEY`** somewhere safe, such as a password manager. If you lose it, stored card numbers and
@@ -180,5 +180,4 @@ sudo -u postgres pg_restore -d paynexus --clean ~/paynexus-YYYY-MM-DD.dump
 | `deploy.sh` reports "not healthy" | Check `sudo journalctl -u paynexus -n 200`. A missing secret, a DB login failure or an OOM shows up there |
 | Service restarts again and again with `OutOfMemoryError` | Make sure swap is on (`swapon --show`). Lower `-Xmx` to `280m`, or stop other processes |
 | Very slow first start | Normal on 1 OCPU, because migrations run and the JIT warms up. `TimeoutStartSec` is 300 s |
-| `build-jar.sh` says that `static` already exists | A previous build was interrupted. Delete `paynexus-api/src/main/resources/static` and run it again |
 | Login works but links in emails point to localhost | `PAYNEXUS_UI_BASE_URL` is wrong in `/techravi-apps/env/paynexus.env` |
